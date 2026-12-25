@@ -9,21 +9,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-void: #070709;
-    --bg-wood: #0e0e12;
-    --bg-drawer: #14141a;
-    --bg-recess: #09090c;
-    --silver-bright: #e2e4ea;
-    --silver-mid: #9ea3b0;
-    --silver-dim: rgba(184, 189, 204, 0.24);
-    --silver-hairline: rgba(184, 189, 204, 0.14);
-    --oxblood: #5e1622;
-    --oxblood-bright: #8a2032;
-    --oxblood-glow: rgba(138, 32, 50, 0.35);
-    --bone: #efede8;
-    --slate-muted: #8b8f9c;
-    --emerald-dim: #1d4d3e;
-    --emerald-text: #a7d7c5;
+    --bg-base: #08060f;
+    --bg-radial-1: rgba(109, 40, 217, 0.22);
+    --bg-radial-2: rgba(59, 130, 246, 0.14);
+    --panel-bg: rgba(15, 11, 26, 0.82);
+    --panel-inner: rgba(23, 17, 39, 0.78);
+    --recess-bg: rgba(9, 7, 17, 0.85);
+    --silver-light: #f1f5f9;
+    --silver-mid: #a8b0c4;
+    --silver-dim: rgba(196, 204, 226, 0.26);
+    --silver-hairline: rgba(196, 204, 226, 0.14);
+    --accent-main: #6d28d9;
+    --accent-deep: #3b1778;
+    --accent-border: #a78bfa;
+    --accent-glow: rgba(139, 92, 246, 0.38);
+    --moon-tint: rgba(167, 139, 250, 0.18);
+    --raven-rim: #94a3b8;
+    --bone: #f3f1ed;
+    --muted: #989eb3;
+    --emerald-bg: rgba(16, 185, 129, 0.18);
+    --emerald-border: rgba(110, 231, 183, 0.42);
+    --emerald-text: #a7f3d0;
+  }
+
+  body.theme-crimson {
+    --bg-base: #070608;
+    --bg-radial-1: rgba(127, 29, 45, 0.25);
+    --bg-radial-2: rgba(88, 28, 45, 0.14);
+    --panel-bg: rgba(16, 12, 15, 0.84);
+    --panel-inner: rgba(25, 18, 22, 0.8);
+    --recess-bg: rgba(9, 7, 9, 0.88);
+    --accent-main: #7f1d2d;
+    --accent-deep: #4c0f19;
+    --accent-border: #be4b5e;
+    --accent-glow: rgba(159, 36, 56, 0.4);
+    --moon-tint: rgba(190, 75, 94, 0.16);
+    --raven-rim: #cbd5e1;
   }
 
   * {
@@ -33,60 +54,71 @@
   }
 
   body {
-    background-color: var(--bg-void);
+    background-color: var(--bg-base);
     background-image:
-      radial-gradient(ellipse at 50% 0%, rgba(94, 22, 34, 0.16) 0%, transparent 55%),
-      radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
-      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.022' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      radial-gradient(ellipse at 50% 12%, var(--bg-radial-1) 0%, transparent 58%),
+      radial-gradient(ellipse at 80% 85%, var(--bg-radial-2) 0%, transparent 55%),
+      radial-gradient(circle at 20% 80%, var(--bg-radial-1) 0%, transparent 50%);
     color: var(--bone);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100vh;
-    padding: 20px 14px 48px;
+    padding: 18px 14px 48px;
     line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease;
+  }
+
+  /* Фоновая сцена с вороном, луной и ветвями */
+  .backdrop-scene {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+  }
+
+  .backdrop-scene svg {
+    width: min(860px, 145vw);
+    height: auto;
+    margin-top: -10px;
+    opacity: 0.92;
   }
 
   .container {
     max-width: 1180px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
   }
 
-  /* Шапка кабинета */
+  /* Шапка с вензелями */
   header {
     text-align: center;
-    padding: 20px 16px 24px;
-    margin-bottom: 26px;
-    border-top: 1px solid var(--silver-dim);
-    border-bottom: 1px solid var(--silver-dim);
+    padding: 18px 16px 20px;
+    margin-bottom: 22px;
     position: relative;
-    background: linear-gradient(180deg, rgba(20, 20, 26, 0.7) 0%, rgba(7, 7, 9, 0) 100%);
   }
 
-  header::before,
-  header::after {
-    content: "❖  ──────────  ✠  ──────────  ❖";
+  .ornament-bar {
+    width: min(460px, 90%);
+    height: 26px;
+    margin: 0 auto;
     display: block;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--silver-mid);
-    opacity: 0.75;
-  }
-
-  header::before {
-    margin-bottom: 10px;
-  }
-
-  header::after {
-    margin-top: 12px;
   }
 
   h1 {
     font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(23px, 4.6vw, 36px);
+    font-size: clamp(23px, 4.8vw, 37px);
     letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--bone);
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.95), 0 0 28px var(--accent-glow);
+    margin: 6px 0 4px;
   }
 
   .subtitle {
@@ -94,14 +126,14 @@
     font-style: italic;
     color: var(--silver-mid);
     font-size: 17px;
-    margin-top: 4px;
     letter-spacing: 0.4px;
+    margin-bottom: 8px;
   }
 
   .layout {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    gap: 24px;
+    gap: 22px;
     align-items: start;
   }
 
@@ -111,31 +143,34 @@
     }
   }
 
-  /* Гравюрная панель кабинета */
+  /* Полупрозрачные бархатные панели с серебряной рамкой и вензелями */
   .cabinet-panel {
-    background: linear-gradient(180deg, #121217 0%, #0c0c10 100%);
+    background: var(--panel-bg);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
     border: 1px solid var(--silver-dim);
     outline: 1px solid var(--silver-hairline);
-    outline-offset: -6px;
-    padding: 24px 20px;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(0, 0, 0, 0.65);
+    outline-offset: -7px;
+    padding: 26px 20px 22px;
+    box-shadow:
+      0 24px 54px rgba(0, 0, 0, 0.82),
+      inset 0 0 38px rgba(0, 0, 0, 0.55);
     position: relative;
   }
 
-  /* Кованые серебряные уголки */
-  .corner {
+  /* Ажурные SVG-вензели по углам */
+  .filigree {
     position: absolute;
-    width: 18px;
-    height: 18px;
-    border-color: var(--silver-mid);
-    border-style: solid;
+    width: 64px;
+    height: 64px;
     pointer-events: none;
-    opacity: 0.7;
+    z-index: 3;
+    opacity: 0.88;
   }
-  .corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-  .corner.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-  .corner.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-  .corner.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+  .filigree.tl { top: 2px; left: 2px; }
+  .filigree.tr { top: 2px; right: 2px; transform: scaleX(-1); }
+  .filigree.bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+  .filigree.br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
 
   .wheel-stage {
     display: flex;
@@ -146,54 +181,60 @@
   .wheel-toolbar {
     width: 100%;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     gap: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--silver-hairline);
     flex-wrap: wrap;
+    position: relative;
+    z-index: 4;
   }
 
-  .gothic-check {
+  .gothic-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: var(--bg-recess);
+    gap: 7px;
+    background: var(--recess-bg);
     border: 1px solid var(--silver-dim);
-    color: var(--silver-bright);
+    color: var(--silver-light);
     padding: 6px 11px;
-    font-size: 12.5px;
+    font-size: 12px;
     cursor: pointer;
     user-select: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
 
-  .gothic-check input {
-    accent-color: var(--oxblood-bright);
+  .gothic-pill:hover {
+    border-color: var(--accent-border);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .gothic-pill input {
+    accent-color: var(--accent-main);
     cursor: pointer;
   }
 
-  /* Астролябия / Колесо жребия */
+  /* Резная рама колеса */
   .wheel-wrapper {
     position: relative;
-    width: min(400px, 82vw);
-    height: min(400px, 82vw);
+    width: min(404px, 82vw);
+    height: min(404px, 82vw);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 10px 0 20px;
+    margin: 12px 0 20px;
   }
 
-  .astrolabe-outer {
+  .wheel-bezel-svg {
     position: absolute;
-    inset: -10px;
-    border-radius: 50%;
-    border: 1px solid var(--silver-mid);
-    box-shadow:
-      0 0 0 4px var(--bg-void),
-      0 0 0 5px var(--silver-dim),
-      0 14px 40px rgba(0, 0, 0, 0.9);
+    inset: -22px;
+    width: calc(100% + 44px);
+    height: calc(100% + 44px);
     pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.9));
   }
 
   canvas#wheelCanvas {
@@ -201,30 +242,32 @@
     height: 100%;
     border-radius: 50%;
     display: block;
+    position: relative;
+    z-index: 1;
   }
 
-  /* Стрелка-кинжал */
+  /* Серебряная стрелка-кинжал */
   .dagger-pointer {
     position: absolute;
-    top: -20px;
+    top: -25px;
     left: 50%;
     transform: translateX(-50%);
-    width: 24px;
-    height: 36px;
+    width: 28px;
+    height: 42px;
     z-index: 10;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.95));
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95));
     pointer-events: none;
   }
 
-  /* Центральная серебряная печать */
+  /* Центральный медальон-печать */
   .seal-btn {
     position: absolute;
-    width: 86px;
-    height: 86px;
+    width: 88px;
+    height: 88px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #2a2b33 0%, #111116 70%, #09090c 100%);
-    border: 2px solid var(--silver-bright);
-    outline: 1px solid var(--silver-mid);
+    background: radial-gradient(circle at 35% 30%, #2c273d 0%, #120f1c 70%, #08070d 100%);
+    border: 2px solid var(--silver-light);
+    outline: 1px solid var(--accent-border);
     outline-offset: -5px;
     color: var(--bone);
     font-family: 'Cinzel', Georgia, serif;
@@ -233,15 +276,18 @@
     letter-spacing: 1.5px;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 0 26px rgba(0, 0, 0, 0.95),
+      0 0 18px var(--accent-glow),
+      inset 0 0 14px rgba(255, 255, 255, 0.1);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     z-index: 8;
   }
 
   .seal-btn:hover:not(:disabled) {
-    transform: scale(1.05);
+    transform: scale(1.06);
     border-color: #ffffff;
-    box-shadow: 0 0 24px var(--oxblood-glow), inset 0 0 16px rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 28px var(--accent-glow), inset 0 0 18px rgba(255, 255, 255, 0.16);
   }
 
   .seal-btn:disabled {
@@ -249,16 +295,16 @@
     cursor: not-allowed;
   }
 
-  /* Архивная каталожная карточка выпавшей книги */
+  /* Выезжающая каталожная карточка с вензелями */
   .catalog-card {
     width: 100%;
-    background: #151419;
-    border: 1px solid var(--silver-mid);
+    background: linear-gradient(160deg, var(--panel-inner) 0%, var(--recess-bg) 100%);
+    border: 1px solid var(--accent-border);
     outline: 1px solid var(--silver-dim);
     outline-offset: -5px;
-    padding: 20px 18px;
+    padding: 20px 20px 18px;
     margin-top: 6px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 24px var(--accent-glow);
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.35s ease, transform 0.35s ease;
@@ -288,17 +334,17 @@
 
   .card-title {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.18;
+    line-height: 1.16;
   }
 
   .card-author {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
     font-size: 18px;
-    color: var(--silver-bright);
+    color: var(--silver-light);
     margin-top: 3px;
   }
 
@@ -311,10 +357,10 @@
 
   .tag-engraved {
     font-size: 11.5px;
-    padding: 2px 9px;
+    padding: 2px 10px;
     border: 1px solid var(--silver-dim);
-    background: rgba(94, 22, 34, 0.25);
-    color: var(--silver-bright);
+    background: var(--moon-tint);
+    color: var(--silver-light);
     letter-spacing: 0.3px;
   }
 
@@ -328,11 +374,11 @@
   /* Гравюрные кнопки */
   .btn {
     border: 1px solid var(--silver-dim);
-    background: #191920;
+    background: var(--recess-bg);
     color: var(--bone);
     padding: 9px 15px;
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -341,30 +387,25 @@
   }
 
   .btn:hover {
-    border-color: var(--silver-bright);
-    background: #22222b;
+    border-color: var(--silver-light);
+    background: rgba(255, 255, 255, 0.06);
   }
 
-  .btn-oxblood {
-    background: linear-gradient(180deg, #681826 0%, #470f19 100%);
-    border-color: #a33346;
+  .btn-accent {
+    background: linear-gradient(180deg, var(--accent-main) 0%, var(--accent-deep) 100%);
+    border-color: var(--accent-border);
     color: #ffffff;
   }
 
-  .btn-oxblood:hover {
-    background: linear-gradient(180deg, #7d1d2e 0%, #57121e 100%);
-    border-color: var(--silver-bright);
-    box-shadow: 0 0 16px var(--oxblood-glow);
+  .btn-accent:hover {
+    border-color: var(--silver-light);
+    box-shadow: 0 0 18px var(--accent-glow);
   }
 
   .btn-emerald {
-    background: rgba(29, 77, 62, 0.35);
-    border-color: rgba(167, 215, 197, 0.4);
+    background: var(--emerald-bg);
+    border-color: var(--emerald-border);
     color: var(--emerald-text);
-  }
-
-  .btn-emerald:hover {
-    background: rgba(29, 77, 62, 0.55);
   }
 
   .btn-sm {
@@ -373,7 +414,7 @@
     letter-spacing: 0.5px;
   }
 
-  /* Вкладки ящиков каталога */
+  /* Вкладки каталога */
   .drawer-tabs {
     display: flex;
     gap: 6px;
@@ -381,12 +422,14 @@
     padding-bottom: 12px;
     margin-bottom: 14px;
     flex-wrap: wrap;
+    position: relative;
+    z-index: 4;
   }
 
   .tab-btn {
-    background: var(--bg-recess);
+    background: var(--recess-bg);
     border: 1px solid var(--silver-hairline);
-    color: var(--slate-muted);
+    color: var(--muted);
     padding: 7px 11px;
     font-family: 'Cinzel', serif;
     font-size: 11.5px;
@@ -397,9 +440,9 @@
   }
 
   .tab-btn.active {
-    background: #1c1b22;
+    background: var(--panel-inner);
     border-color: var(--silver-mid);
-    border-bottom-color: var(--oxblood-bright);
+    border-bottom-color: var(--accent-border);
     color: var(--bone);
   }
 
@@ -415,6 +458,8 @@
     grid-template-columns: 1fr 1fr auto;
     gap: 8px;
     margin-bottom: 14px;
+    position: relative;
+    z-index: 4;
   }
 
   @media (max-width: 560px) {
@@ -424,7 +469,7 @@
   }
 
   input[type="text"] {
-    background: var(--bg-recess);
+    background: var(--recess-bg);
     border: 1px solid var(--silver-dim);
     color: var(--bone);
     padding: 9px 11px;
@@ -433,7 +478,7 @@
   }
 
   input[type="text"]:focus {
-    border-color: var(--silver-bright);
+    border-color: var(--accent-border);
   }
 
   .book-list {
@@ -443,6 +488,8 @@
     max-height: 490px;
     overflow-y: auto;
     padding-right: 4px;
+    position: relative;
+    z-index: 4;
   }
 
   .book-list::-webkit-scrollbar {
@@ -454,9 +501,9 @@
   }
 
   .book-entry {
-    background: var(--bg-drawer);
+    background: var(--panel-inner);
     border: 1px solid var(--silver-hairline);
-    border-left: 2px solid var(--silver-mid);
+    border-left: 2px solid var(--accent-border);
     padding: 10px 12px;
     display: flex;
     justify-content: space-between;
@@ -497,7 +544,7 @@
 
   .entry-author {
     font-size: 12.5px;
-    color: var(--slate-muted);
+    color: var(--muted);
     padding-left: 34px;
     margin-top: 1px;
   }
@@ -527,6 +574,8 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    position: relative;
+    z-index: 4;
   }
 
   .empty-state {
@@ -534,43 +583,180 @@
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-size: 17px;
-    color: var(--slate-muted);
+    color: var(--muted);
     padding: 30px 14px;
   }
 </style>
 </head>
 <body>
+
+<!-- Общие серебряные градиенты и шаблоны вензелей -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="silverFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="75%" stop-color="#7c859e"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#08060f" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="cornerFiligree" viewBox="0 0 100 100">
+      <path d="M4 94 L4 14 Q4 4 14 4 L94 4" fill="none" stroke="url(#silverFoil)" stroke-width="1.6"/>
+      <path d="M10 82 L10 18 Q10 10 18 10 L82 10" fill="none" stroke="url(#silverFoil)" stroke-width="0.9" opacity="0.7"/>
+      <path d="M10 42 C24 42, 34 32, 34 20 C34 13, 27 11, 23 15 C19 19, 23 25, 28 23" fill="none" stroke="url(#silverFoil)" stroke-width="1.3"/>
+      <path d="M42 10 C42 24, 32 34, 20 34 C13 34, 11 27, 15 23 C19 19, 25 23, 23 28" fill="none" stroke="url(#silverFoil)" stroke-width="1.3"/>
+      <path d="M14 64 C22 60, 26 52, 22 46 C19 42, 14 45, 16 50" fill="none" stroke="url(#silverFoil)" stroke-width="1.1"/>
+      <path d="M64 14 C60 22, 52 26, 46 22 C42 19, 45 14, 50 16" fill="none" stroke="url(#silverFoil)" stroke-width="1.1"/>
+      <polygon points="16,16 19,11 22,16 19,21" fill="url(#silverFoil)"/>
+      <circle cx="38" cy="38" r="1.8" fill="url(#silverFoil)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Фоновая иллюстрация: лунный диск, готическая ветвь и ворон -->
+<div class="backdrop-scene" aria-hidden="true">
+  <svg viewBox="0 0 800 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Лунное сияние и астролябия -->
+    <circle cx="400" cy="245" r="235" fill="url(#moonGlow)"/>
+    <circle cx="400" cy="245" r="172" stroke="url(#silverFoil)" stroke-width="1" stroke-opacity="0.28"/>
+    <circle cx="400" cy="245" r="184" stroke="url(#silverFoil)" stroke-width="0.7" stroke-dasharray="3 6" stroke-opacity="0.32"/>
+    <circle cx="400" cy="245" r="142" stroke="url(#silverFoil)" stroke-width="0.6" stroke-opacity="0.18"/>
+
+    <!-- Звёздные искры -->
+    <g fill="#e2e8f0" opacity="0.45">
+      <polygon points="165,115 167,121 173,123 167,125 165,131 163,125 157,123 163,121"/>
+      <polygon points="635,135 637,141 643,143 637,145 635,151 633,145 627,143 633,141"/>
+      <polygon points="210,365 211,369 215,370 211,371 210,375 209,371 205,370 209,369"/>
+      <polygon points="595,340 596,344 600,345 596,346 595,350 594,346 590,345 594,344"/>
+      <circle cx="255" cy="92" r="1.5"/>
+      <circle cx="545" cy="88" r="1.8"/>
+      <circle cx="130" cy="245" r="1.4"/>
+      <circle cx="670" cy="255" r="1.6"/>
+    </g>
+
+    <!-- Готическая ветвь с вензелями -->
+    <path d="M90 365 C185 355, 290 322, 405 322 C515 322, 610 342, 710 315" stroke="url(#silverFoil)" stroke-width="2.4" stroke-opacity="0.42" stroke-linecap="round"/>
+    <path d="M180 352 C160 330, 140 325, 128 334 C120 340, 126 349, 134 345" stroke="url(#silverFoil)" stroke-width="1.3" stroke-opacity="0.38"/>
+    <path d="M565 328 C590 305, 615 304, 625 314 C632 321, 624 329, 617 324" stroke="url(#silverFoil)" stroke-width="1.3" stroke-opacity="0.38"/>
+    <path d="M295 330 C282 348, 265 356, 254 348" stroke="url(#silverFoil)" stroke-width="1.1" stroke-opacity="0.32"/>
+    <path d="M490 324 C505 344, 524 350, 535 342" stroke="url(#silverFoil)" stroke-width="1.1" stroke-opacity="0.32"/>
+
+    <!-- Силуэт ворона с полураскрытым левым крылом -->
+    <g transform="translate(245, 92)">
+      <!-- Приподнятое левое крыло -->
+      <path d="M126 112 C95 72, 46 58, 12 68 C26 82, 42 92, 56 98 C34 98, 18 104, 6 114 C26 122, 48 124, 68 122 C46 130, 30 138, 20 148 C46 150, 74 146, 102 138 Z"
+            fill="#0d0a18" stroke="url(#silverFoil)" stroke-width="1.3" stroke-opacity="0.55"/>
+      <!-- Перья внутри крыла -->
+      <path d="M35 80 C62 90, 88 104, 112 118 M28 106 C58 112, 85 119, 108 126 M40 132 C66 132, 88 132, 106 133"
+            stroke="url(#silverFoil)" stroke-width="0.9" stroke-opacity="0.35"/>
+
+      <!-- Хвостовые перья (веером вниз) -->
+      <path d="M116 212 L74 335 L96 326 L92 356 L118 322 L126 346 L142 308 L152 325 L154 222 Z"
+            fill="#0b0914" stroke="url(#silverFoil)" stroke-width="1.3" stroke-opacity="0.52"/>
+
+      <!-- Корпус и грудь ворона -->
+      <path d="M148 64 C178 72, 198 112, 186 164 C176 202, 148 225, 114 220 C98 192, 104 134, 128 92 Z"
+            fill="#0e0b1a" stroke="url(#silverFoil)" stroke-width="1.5" stroke-opacity="0.62"/>
+
+      <!-- Второе сложенное крыло поверх спины -->
+      <path d="M132 104 C154 118, 166 156, 152 204 C138 232, 112 246, 94 252 C104 210, 110 152, 132 104 Z"
+            fill="#130f24" stroke="url(#silverFoil)" stroke-width="1.2" stroke-opacity="0.5"/>
+      <path d="M126 144 C138 164, 140 188, 130 214 M118 166 C126 186, 124 208, 114 232"
+            stroke="url(#silverFoil)" stroke-width="0.85" stroke-opacity="0.32"/>
+
+      <!-- Голова и массивный клюв -->
+      <path d="M130 70 C134 42, 162 34, 178 50 C196 50, 218 58, 232 70 C214 73, 196 72, 182 71 C176 82, 162 88, 148 84 Z"
+            fill="#0e0b1a" stroke="url(#silverFoil)" stroke-width="1.5" stroke-opacity="0.68"/>
+      <!-- Линия смыкания клюва и щетинки -->
+      <path d="M182 62 C200 62, 216 65, 230 70" stroke="url(#silverFoil)" stroke-width="1" stroke-opacity="0.55"/>
+      <!-- Взъерошенные перья на горле -->
+      <path d="M174 78 L184 85 L176 90 L187 98 L178 104" fill="none" stroke="url(#silverFoil)" stroke-width="1.1" stroke-opacity="0.48"/>
+      <!-- Лунный глаз ворона -->
+      <circle cx="168" cy="55" r="3.2" fill="#f8fafc" opacity="0.85"/>
+      <circle cx="168" cy="55" r="6" fill="#a78bfa" opacity="0.28"/>
+
+      <!-- Лапы на ветви -->
+      <path d="M142 216 L146 232 M140 232 L154 232 M162 214 L166 230 M160 230 L174 230"
+            stroke="url(#silverFoil)" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.65"/>
+    </g>
+  </svg>
+</div>
+
 <div class="container">
   <header>
+    <!-- Верхний вензель -->
+    <svg class="ornament-bar" viewBox="0 0 460 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 13 L185 13 M275 13 L450 13" stroke="url(#silverFoil)" stroke-width="1" opacity="0.65"/>
+      <path d="M185 13 C195 3, 210 3, 218 13 C210 23, 195 23, 185 13 Z" stroke="url(#silverFoil)" stroke-width="1.2"/>
+      <path d="M275 13 C265 3, 250 3, 242 13 C250 23, 265 23, 275 13 Z" stroke="url(#silverFoil)" stroke-width="1.2"/>
+      <path d="M150 13 C160 5, 172 6, 176 13 C172 20, 160 21, 150 13" stroke="url(#silverFoil)" stroke-width="1" opacity="0.8"/>
+      <path d="M310 13 C300 5, 288 6, 284 13 C288 20, 300 21, 310 13" stroke="url(#silverFoil)" stroke-width="1" opacity="0.8"/>
+      <polygon points="230,4 235,13 230,22 225,13" fill="url(#silverFoil)"/>
+    </svg>
+
     <h1>Кабинет Книжного Жребия</h1>
     <p class="subtitle">Архив нечитаных томов — пусть случай выберет следующий фолиант</p>
+
+    <!-- Нижний вензель -->
+    <svg class="ornament-bar" viewBox="0 0 460 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 13 L205 13 M255 13 L430 13" stroke="url(#silverFoil)" stroke-width="1" opacity="0.55"/>
+      <path d="M205 13 Q218 4 230 13 Q242 4 255 13 Q242 22 230 13 Q218 22 205 13 Z" stroke="url(#silverFoil)" stroke-width="1.2"/>
+      <circle cx="230" cy="13" r="2.5" fill="url(#silverFoil)"/>
+    </svg>
   </header>
 
   <div class="layout">
-    <!-- Левая секция: Циферблат жребия -->
+    <!-- Левое окно: Циферблат жребия -->
     <section class="cabinet-panel wheel-stage">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
+      <svg class="filigree tl"><use href="#cornerFiligree"/></svg>
+      <svg class="filigree tr"><use href="#cornerFiligree"/></svg>
+      <svg class="filigree bl"><use href="#cornerFiligree"/></svg>
+      <svg class="filigree br"><use href="#cornerFiligree"/></svg>
 
       <div class="wheel-toolbar">
-        <label class="gothic-check">
+        <button type="button" class="gothic-pill" id="themeBtn" title="Сменить оттенок бархата">
+          <span>✦</span>
+          <span id="themeLabel">Сумеречный аметист</span>
+        </button>
+        <label class="gothic-pill">
           <input type="checkbox" id="includeHiddenToggle">
-          <span>Включать «потеряшку» из комнаты (1)</span>
+          <span>«Потеряшка» в комнате (1)</span>
         </label>
-        <label class="gothic-check">
+        <label class="gothic-pill">
           <input type="checkbox" id="soundToggle">
-          <span>Щелчок механизма</span>
+          <span>Щелчок</span>
         </label>
       </div>
 
       <div class="wheel-wrapper">
-        <div class="astrolabe-outer"></div>
+        <!-- Резной серебряный обод вокруг колеса -->
+        <svg class="wheel-bezel-svg" viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="220" cy="220" r="212" stroke="url(#silverFoil)" stroke-width="1.6"/>
+          <circle cx="220" cy="220" r="205" stroke="url(#silverFoil)" stroke-width="0.8" stroke-dasharray="4 5" opacity="0.75"/>
+          <circle cx="220" cy="220" r="198" stroke="url(#silverFoil)" stroke-width="1.1" opacity="0.55"/>
+          <!-- Кардинальные лучи-звёзды по краям обода -->
+          <g fill="url(#silverFoil)">
+            <polygon points="220,2 224,11 220,16 216,11"/>
+            <polygon points="220,438 224,429 220,424 216,429"/>
+            <polygon points="2,220 11,216 16,220 11,224"/>
+            <polygon points="438,220 429,216 424,220 429,224"/>
+            <circle cx="70" cy="70" r="2.5"/>
+            <circle cx="370" cy="70" r="2.5"/>
+            <circle cx="70" cy="370" r="2.5"/>
+            <circle cx="370" cy="370" r="2.5"/>
+          </g>
+        </svg>
+
         <!-- Серебряная стрелка-кинжал -->
-        <svg class="dagger-pointer" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 35L4 12L12 15L20 12L12 35Z" fill="#e2e4ea" stroke="#070709" stroke-width="1"/>
-          <path d="M12 35L12 15L20 12L12 35Z" fill="#9ea3b0"/>
-          <rect x="6" y="9" width="12" height="2.5" fill="#cbd5e1"/>
-          <circle cx="12" cy="5" r="3.5" fill="#681826" stroke="#e2e4ea" stroke-width="1.2"/>
+        <svg class="dagger-pointer" viewBox="0 0 28 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 41L5 15L14 18L23 15L14 41Z" fill="url(#silverFoil)" stroke="#08060f" stroke-width="1"/>
+          <path d="M14 41L14 18L23 15L14 41Z" fill="#7c859e" opacity="0.7"/>
+          <path d="M6 12 Q14 9 22 12 L20 15 Q14 13 8 15 Z" fill="url(#silverFoil)"/>
+          <circle cx="14" cy="6" r="4" fill="#6d28d9" stroke="url(#silverFoil)" stroke-width="1.3"/>
         </svg>
 
         <canvas id="wheelCanvas" width="760" height="760"></canvas>
@@ -580,23 +766,25 @@
       <!-- Выезжающая каталожная карточка -->
       <div class="catalog-card" id="resultPlaque">
         <div class="card-header-line">
-          <span>Карточка экземпляра</span>
-          <span id="resIndex">№ I</span>
+          <span>✦ Карточка экземпляра ✦</span>
+          <span id="resIndex">Сектор I</span>
         </div>
         <div class="card-title" id="resTitle">Название</div>
         <div class="card-author" id="resAuthor">Автор</div>
         <div class="card-tags" id="resMeta"></div>
         <div class="card-actions">
-          <button class="btn btn-oxblood" id="takeBtn">Беру в чтение</button>
+          <button class="btn btn-accent" id="takeBtn">Беру в чтение</button>
           <button class="btn" id="rerollBtn">Перекрутить</button>
         </div>
       </div>
     </section>
 
-    <!-- Правая секция: Ящики каталога -->
+    <!-- Правое окно: Ящики каталога -->
     <section class="cabinet-panel">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
+      <svg class="filigree tl"><use href="#cornerFiligree"/></svg>
+      <svg class="filigree tr"><use href="#cornerFiligree"/></svg>
+      <svg class="filigree bl"><use href="#cornerFiligree"/></svg>
+      <svg class="filigree br"><use href="#cornerFiligree"/></svg>
 
       <div class="drawer-tabs">
         <button class="tab-btn active" data-tab="wheel">В колесе <span class="count-num" id="cntWheel">0</span></button>
@@ -607,7 +795,7 @@
       <form class="add-form" id="addForm">
         <input type="text" id="inpTitle" placeholder="Название тома..." required>
         <input type="text" id="inpAuthor" placeholder="Автор..." required>
-        <button type="submit" class="btn btn-oxblood">+ В архив</button>
+        <button type="submit" class="btn btn-accent">+ В архив</button>
       </form>
 
       <div class="book-list" id="bookList"></div>
@@ -658,6 +846,7 @@ let state = {
   books: [],
   includeHidden: false,
   sound: false,
+  theme: 'amethyst',
   activeTab: 'wheel',
   selectedBookId: null
 };
@@ -671,6 +860,7 @@ function loadState() {
         state.books = parsed.books;
         state.includeHidden = !!parsed.includeHidden;
         state.sound = !!parsed.sound;
+        state.theme = parsed.theme === 'crimson' ? 'crimson' : 'amethyst';
         return;
       }
     }
@@ -682,8 +872,17 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     books: state.books,
     includeHidden: state.includeHidden,
-    sound: state.sound
+    sound: state.sound,
+    theme: state.theme
   }));
+}
+
+function applyTheme() {
+  const isCrimson = state.theme === 'crimson';
+  document.body.classList.toggle('theme-crimson', isCrimson);
+  document.getElementById('themeLabel').textContent = isCrimson
+    ? 'Кровавый бархат'
+    : 'Сумеречный аметист';
 }
 
 function getActiveWheelBooks() {
@@ -703,13 +902,10 @@ function toRoman(num) {
   return res;
 }
 
-// Сектора циферблата: обсидиан, глубокий бордо, тёмный сланец и уголь
-const SLICE_COLORS = [
-  '#121216',
-  '#290d13',
-  '#181920',
-  '#1f1116'
-];
+const SLICE_PALETTES = {
+  amethyst: ['#161029', '#231642', '#121833', '#1c1236'],
+  crimson:  ['#131116', '#2b0d15', '#19151d', '#210f15']
+};
 
 const canvas = document.getElementById('wheelCanvas');
 const ctx = canvas.getContext('2d');
@@ -722,25 +918,26 @@ function drawWheel() {
   const h = canvas.height;
   const cx = w / 2;
   const cy = h / 2;
-  const r = cx - 8;
+  const r = cx - 4;
+  const palette = SLICE_PALETTES[state.theme] || SLICE_PALETTES.amethyst;
 
   ctx.clearRect(0, 0, w, h);
 
   if (items.length === 0) {
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = '#121216';
+    ctx.fillStyle = palette[0];
     ctx.fill();
-    ctx.strokeStyle = 'rgba(184, 189, 204, 0.35)';
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.35)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = '#efede8';
+    ctx.fillStyle = '#f3f1ed';
     ctx.font = '700 26px "Cormorant Garamond", serif';
     ctx.textAlign = 'center';
     ctx.fillText('Все тома распределены', cx, cy - 8);
     ctx.font = 'italic 18px "Cormorant Garamond", serif';
-    ctx.fillStyle = '#9ea3b0';
+    ctx.fillStyle = '#a8b0c4';
     ctx.fillText('Добавь новые книги или верни из архива', cx, cy + 20);
     return;
   }
@@ -755,39 +952,57 @@ function drawWheel() {
     ctx.moveTo(cx, cy);
     ctx.arc(cx, cy, r, start, end);
     ctx.closePath();
-    ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+    ctx.fillStyle = palette[i % palette.length];
     ctx.fill();
 
     // Серебряная разделительная спица
-    ctx.strokeStyle = 'rgba(184, 189, 204, 0.25)';
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Гравюра сектора: римская цифра + название
+    // Серебряная заклёпка на внешнем ободе каждой спицы
+    const pinX = cx + Math.cos(start) * (r - 12);
+    const pinY = cy + Math.sin(start) * (r - 12);
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fill();
+
+    // Гравюра сектора
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(start + arc / 2);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#e2e4ea';
+    ctx.fillStyle = '#f1f5f9';
     ctx.font = items.length > 16 ? '600 13.5px Cinzel, serif' : '600 15px Cinzel, serif';
 
     const labelNum = toRoman(i + 1);
     const shortTitle = book.title.length > 15 ? book.title.slice(0, 14) + '…' : book.title;
-    ctx.fillText(`${labelNum} · ${shortTitle}`, r - 24, 5);
+    ctx.fillText(`${labelNum} · ${shortTitle}`, r - 26, 5);
     ctx.restore();
   });
 
-  // Внутренний гравюрный обод астролябии
+  // Бархатная виньетка глубины поверх секторов
+  const shade = ctx.createRadialGradient(cx, cy, 70, cx, cy, r);
+  shade.addColorStop(0, 'rgba(0, 0, 0, 0.45)');
+  shade.addColorStop(0.65, 'rgba(0, 0, 0, 0)');
+  shade.addColorStop(1, 'rgba(0, 0, 0, 0.42)');
   ctx.beginPath();
-  ctx.arc(cx, cy, r - 10, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(184, 189, 204, 0.32)';
-  ctx.lineWidth = 1.5;
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = shade;
+  ctx.fill();
+
+  // Внутренние декоративные кольца астролябии
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 20, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(203, 213, 225, 0.22)';
+  ctx.lineWidth = 1;
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.arc(cx, cy, 115, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(184, 189, 204, 0.2)';
-  ctx.lineWidth = 1;
+  ctx.arc(cx, cy, 114, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
+  ctx.lineWidth = 1.2;
   ctx.stroke();
 }
 
@@ -955,7 +1170,7 @@ function renderList() {
 
     if (book.status === 'wheel') {
       const readBtn = document.createElement('button');
-      readBtn.className = 'btn btn-sm btn-oxblood';
+      readBtn.className = 'btn btn-sm btn-accent';
       readBtn.textContent = 'Читаю';
       readBtn.onclick = () => moveBook(book.id, 'reading');
       controls.appendChild(readBtn);
@@ -1021,9 +1236,16 @@ function moveBook(id, newStatus) {
 }
 
 function renderAll() {
+  applyTheme();
   drawWheel();
   renderList();
 }
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  state.theme = state.theme === 'amethyst' ? 'crimson' : 'amethyst';
+  saveState();
+  renderAll();
+});
 
 document.getElementById('spinBtn').addEventListener('click', spinWheel);
 document.getElementById('rerollBtn').addEventListener('click', spinWheel);
