@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Гримуар Жребия — Колесо Чтения</title>
+<title>Кабинет Книжного Жребия</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-deep: #0b0914;
-    --bg-panel: #131022;
-    --bg-card: #19152d;
-    --bg-input: #0e0c19;
-    --border-silver: rgba(196, 204, 224, 0.22);
-    --border-glow: rgba(167, 139, 250, 0.5);
-    --text-main: #f3f5fa;
-    --text-muted: #9da4be;
-    --accent-purple: #8b5cf6;
-    --accent-indigo: #4f46e5;
-    --accent-silver: #cbd5e1;
-    --accent-ice: #93c5fd;
-    --success: #34d399;
+    --bg-void: #070709;
+    --bg-wood: #0e0e12;
+    --bg-drawer: #14141a;
+    --bg-recess: #09090c;
+    --silver-bright: #e2e4ea;
+    --silver-mid: #9ea3b0;
+    --silver-dim: rgba(184, 189, 204, 0.24);
+    --silver-hairline: rgba(184, 189, 204, 0.14);
+    --oxblood: #5e1622;
+    --oxblood-bright: #8a2032;
+    --oxblood-glow: rgba(138, 32, 50, 0.35);
+    --bone: #efede8;
+    --slate-muted: #8b8f9c;
+    --emerald-dim: #1d4d3e;
+    --emerald-text: #a7d7c5;
   }
 
   * {
@@ -31,64 +33,75 @@
   }
 
   body {
-    background-color: var(--bg-deep);
+    background-color: var(--bg-void);
     background-image:
-      radial-gradient(circle at 18% 20%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
-      radial-gradient(circle at 82% 75%, rgba(59, 130, 246, 0.11) 0%, transparent 50%),
-      linear-gradient(180deg, #0b0914 0%, #0f0c1d 100%);
-    color: var(--text-main);
+      radial-gradient(ellipse at 50% 0%, rgba(94, 22, 34, 0.16) 0%, transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.022' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    color: var(--bone);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100vh;
-    padding: 20px 14px 44px;
+    padding: 20px 14px 48px;
     line-height: 1.5;
   }
 
   .container {
-    max-width: 1200px;
+    max-width: 1180px;
     margin: 0 auto;
   }
 
+  /* Шапка кабинета */
   header {
     text-align: center;
-    margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border-silver);
+    padding: 20px 16px 24px;
+    margin-bottom: 26px;
+    border-top: 1px solid var(--silver-dim);
+    border-bottom: 1px solid var(--silver-dim);
     position: relative;
+    background: linear-gradient(180deg, rgba(20, 20, 26, 0.7) 0%, rgba(7, 7, 9, 0) 100%);
+  }
+
+  header::before,
+  header::after {
+    content: "❖  ──────────  ✠  ──────────  ❖";
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--silver-mid);
+    opacity: 0.75;
+  }
+
+  header::before {
+    margin-bottom: 10px;
   }
 
   header::after {
-    content: "✦  ✧  ✦";
-    position: absolute;
-    bottom: -11px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--bg-deep);
-    padding: 0 12px;
-    color: var(--accent-silver);
-    font-size: 12px;
-    letter-spacing: 4px;
+    margin-top: 12px;
   }
 
   h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(26px, 5vw, 40px);
-    letter-spacing: 1.5px;
+    font-size: clamp(23px, 4.6vw, 36px);
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: #f8fafc;
-    text-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+    color: var(--bone);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
   }
 
   .subtitle {
-    color: var(--text-muted);
-    font-size: 13.5px;
-    margin-top: 5px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    color: var(--silver-mid);
+    font-size: 17px;
+    margin-top: 4px;
+    letter-spacing: 0.4px;
   }
 
   .layout {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    gap: 20px;
+    gap: 24px;
     align-items: start;
   }
 
@@ -98,13 +111,31 @@
     }
   }
 
-  .cabinet-box {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-silver);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* Гравюрная панель кабинета */
+  .cabinet-panel {
+    background: linear-gradient(180deg, #121217 0%, #0c0c10 100%);
+    border: 1px solid var(--silver-dim);
+    outline: 1px solid var(--silver-hairline);
+    outline-offset: -6px;
+    padding: 24px 20px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(0, 0, 0, 0.65);
+    position: relative;
   }
+
+  /* Кованые серебряные уголки */
+  .corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--silver-mid);
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  .corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+  .corner.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
+  .corner.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
+  .corner.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
 
   .wheel-stage {
     display: flex;
@@ -118,45 +149,50 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--silver-hairline);
     flex-wrap: wrap;
   }
 
-  .pill-toggle {
+  .gothic-check {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-silver);
-    color: var(--text-main);
-    padding: 7px 11px;
-    border-radius: 999px;
+    background: var(--bg-recess);
+    border: 1px solid var(--silver-dim);
+    color: var(--silver-bright);
+    padding: 6px 11px;
     font-size: 12.5px;
     cursor: pointer;
     user-select: none;
   }
 
-  .pill-toggle input {
-    accent-color: var(--accent-purple);
+  .gothic-check input {
+    accent-color: var(--oxblood-bright);
     cursor: pointer;
   }
 
+  /* Астролябия / Колесо жребия */
   .wheel-wrapper {
     position: relative;
-    width: min(410px, 84vw);
-    height: min(410px, 84vw);
+    width: min(400px, 82vw);
+    height: min(400px, 82vw);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 8px 0 16px;
+    margin: 10px 0 20px;
   }
 
-  .wheel-ring {
+  .astrolabe-outer {
     position: absolute;
-    inset: -7px;
+    inset: -10px;
     border-radius: 50%;
-    border: 1px solid rgba(196, 204, 224, 0.35);
-    box-shadow: 0 0 34px rgba(139, 92, 246, 0.22), inset 0 0 18px rgba(79, 70, 229, 0.2);
+    border: 1px solid var(--silver-mid);
+    box-shadow:
+      0 0 0 4px var(--bg-void),
+      0 0 0 5px var(--silver-dim),
+      0 14px 40px rgba(0, 0, 0, 0.9);
     pointer-events: none;
   }
 
@@ -167,206 +203,210 @@
     display: block;
   }
 
-  .pointer {
+  /* Стрелка-кинжал */
+  .dagger-pointer {
     position: absolute;
-    top: -13px;
+    top: -20px;
     left: 50%;
     transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 13px solid transparent;
-    border-right: 13px solid transparent;
-    border-top: 24px solid #e2e8f0;
-    filter: drop-shadow(0 4px 10px rgba(139, 92, 246, 0.8));
+    width: 24px;
+    height: 36px;
     z-index: 10;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.95));
+    pointer-events: none;
   }
 
-  .pointer::after {
-    content: "";
+  /* Центральная серебряная печать */
+  .seal-btn {
     position: absolute;
-    top: -26px;
-    left: -5px;
-    width: 10px;
-    height: 10px;
+    width: 86px;
+    height: 86px;
     border-radius: 50%;
-    background: #8b5cf6;
-    border: 2px solid #f8fafc;
-  }
-
-  .spin-btn {
-    position: absolute;
-    width: 82px;
-    height: 82px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #2a234a, #120e24);
-    border: 2px solid #cbd5e1;
-    color: #f8fafc;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: radial-gradient(circle at 35% 30%, #2a2b33 0%, #111116 70%, #09090c 100%);
+    border: 2px solid var(--silver-bright);
+    outline: 1px solid var(--silver-mid);
+    outline-offset: -5px;
+    color: var(--bone);
+    font-family: 'Cinzel', Georgia, serif;
     font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 1px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 0 24px rgba(139, 92, 246, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.12);
-    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     z-index: 8;
   }
 
-  .spin-btn:hover:not(:disabled) {
-    transform: scale(1.06);
-    border-color: #a78bfa;
-    box-shadow: 0 0 32px rgba(167, 139, 250, 0.75);
+  .seal-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    border-color: #ffffff;
+    box-shadow: 0 0 24px var(--oxblood-glow), inset 0 0 16px rgba(255, 255, 255, 0.14);
   }
 
-  .spin-btn:disabled {
-    opacity: 0.6;
+  .seal-btn:disabled {
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
-  .result-plaque {
+  /* Архивная каталожная карточка выпавшей книги */
+  .catalog-card {
     width: 100%;
-    background: linear-gradient(145deg, #1b1633 0%, #131024 100%);
-    border: 1px solid var(--border-glow);
-    border-radius: 12px;
-    padding: 18px;
+    background: #151419;
+    border: 1px solid var(--silver-mid);
+    outline: 1px solid var(--silver-dim);
+    outline-offset: -5px;
+    padding: 20px 18px;
     margin-top: 6px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.16);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
     opacity: 0;
-    transform: translateY(14px);
-    pointer-events: none;
-    transition: opacity 0.38s ease, transform 0.38s ease;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
     display: none;
+    position: relative;
   }
 
-  .result-plaque.visible {
+  .catalog-card.visible {
     display: block;
     opacity: 1;
     transform: translateY(0);
-    pointer-events: auto;
   }
 
-  .plaque-label {
-    font-size: 11px;
-    text-transform: uppercase;
+  .card-header-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Cinzel', serif;
+    font-size: 10.5px;
     letter-spacing: 2px;
-    color: var(--accent-ice);
-    margin-bottom: 5px;
+    text-transform: uppercase;
+    color: var(--silver-mid);
+    border-bottom: 1px solid var(--silver-hairline);
+    padding-bottom: 7px;
+    margin-bottom: 10px;
   }
 
-  .plaque-title {
+  .card-title {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.2;
+    line-height: 1.18;
   }
 
-  .plaque-author {
-    font-size: 14.5px;
-    color: var(--accent-silver);
-    margin-top: 4px;
+  .card-author {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--silver-bright);
+    margin-top: 3px;
   }
 
-  .plaque-meta {
+  .card-tags {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     margin-top: 10px;
   }
 
-  .badge {
-    font-size: 12px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(139, 92, 246, 0.16);
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    color: #ddd6fe;
+  .tag-engraved {
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border: 1px solid var(--silver-dim);
+    background: rgba(94, 22, 34, 0.25);
+    color: var(--silver-bright);
+    letter-spacing: 0.3px;
   }
 
-  .badge.location {
-    background: rgba(59, 130, 246, 0.15);
-    border-color: rgba(147, 197, 253, 0.35);
-    color: #bfdbfe;
-  }
-
-  .plaque-actions {
+  .card-actions {
     display: flex;
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 16px;
     flex-wrap: wrap;
   }
 
+  /* Гравюрные кнопки */
   .btn {
-    border: 1px solid var(--border-silver);
-    background: var(--bg-card);
-    color: var(--text-main);
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
+    border: 1px solid var(--silver-dim);
+    background: #191920;
+    color: var(--bone);
+    padding: 9px 15px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     cursor: pointer;
     transition: all 0.18s ease;
   }
 
   .btn:hover {
-    border-color: var(--accent-silver);
-    background: #231d3d;
+    border-color: var(--silver-bright);
+    background: #22222b;
   }
 
-  .btn-primary {
-    background: linear-gradient(135deg, #6d28d9, #4338ca);
-    border-color: #a78bfa;
+  .btn-oxblood {
+    background: linear-gradient(180deg, #681826 0%, #470f19 100%);
+    border-color: #a33346;
     color: #ffffff;
   }
 
-  .btn-primary:hover {
-    background: linear-gradient(135deg, #7c3aed, #4f46e5);
-    box-shadow: 0 0 16px rgba(139, 92, 246, 0.5);
+  .btn-oxblood:hover {
+    background: linear-gradient(180deg, #7d1d2e 0%, #57121e 100%);
+    border-color: var(--silver-bright);
+    box-shadow: 0 0 16px var(--oxblood-glow);
   }
 
-  .btn-success {
-    background: rgba(16, 185, 129, 0.16);
-    border-color: rgba(52, 211, 153, 0.45);
-    color: #a7f3d0;
+  .btn-emerald {
+    background: rgba(29, 77, 62, 0.35);
+    border-color: rgba(167, 215, 197, 0.4);
+    color: var(--emerald-text);
+  }
+
+  .btn-emerald:hover {
+    background: rgba(29, 77, 62, 0.55);
   }
 
   .btn-sm {
-    padding: 6px 10px;
-    font-size: 12px;
+    padding: 5px 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
   }
 
-  .tabs {
+  /* Вкладки ящиков каталога */
+  .drawer-tabs {
     display: flex;
     gap: 6px;
-    border-bottom: 1px solid var(--border-silver);
+    border-bottom: 1px solid var(--silver-dim);
     padding-bottom: 12px;
     margin-bottom: 14px;
     flex-wrap: wrap;
   }
 
   .tab-btn {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--text-muted);
+    background: var(--bg-recess);
+    border: 1px solid var(--silver-hairline);
+    color: var(--slate-muted);
     padding: 7px 11px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
+    font-family: 'Cinzel', serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
     cursor: pointer;
+    transition: all 0.18s;
   }
 
   .tab-btn.active {
-    background: var(--bg-card);
-    border-color: var(--border-glow);
-    color: #ffffff;
+    background: #1c1b22;
+    border-color: var(--silver-mid);
+    border-bottom-color: var(--oxblood-bright);
+    color: var(--bone);
   }
 
-  .count-chip {
-    display: inline-block;
-    margin-left: 4px;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+  .count-num {
+    margin-left: 5px;
+    color: var(--silver-mid);
+    font-family: 'Inter', sans-serif;
     font-size: 11px;
   }
 
@@ -384,83 +424,93 @@
   }
 
   input[type="text"] {
-    background: var(--bg-input);
-    border: 1px solid var(--border-silver);
-    color: var(--text-main);
+    background: var(--bg-recess);
+    border: 1px solid var(--silver-dim);
+    color: var(--bone);
     padding: 9px 11px;
-    border-radius: 8px;
     font-size: 13px;
     outline: none;
   }
 
   input[type="text"]:focus {
-    border-color: var(--accent-purple);
+    border-color: var(--silver-bright);
   }
 
   .book-list {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     max-height: 490px;
     overflow-y: auto;
     padding-right: 4px;
   }
 
-  .book-item {
-    background: var(--bg-card);
-    border: 1px solid rgba(196, 204, 224, 0.14);
-    border-radius: 10px;
-    padding: 11px 12px;
+  .book-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .book-list::-webkit-scrollbar-thumb {
+    background: var(--silver-dim);
+  }
+
+  .book-entry {
+    background: var(--bg-drawer);
+    border: 1px solid var(--silver-hairline);
+    border-left: 2px solid var(--silver-mid);
+    padding: 10px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
   }
 
-  .book-item.paused {
-    opacity: 0.6;
-    border-style: dashed;
+  .book-entry.paused {
+    opacity: 0.52;
+    border-left-style: dashed;
   }
 
-  .book-info {
+  .entry-info {
     min-width: 0;
   }
 
-  .book-title-row {
+  .entry-title-row {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 8px;
     flex-wrap: wrap;
   }
 
-  .book-num {
+  .roman-idx {
     font-family: 'Cinzel', serif;
-    font-size: 12px;
-    color: var(--accent-ice);
-    min-width: 24px;
+    font-size: 11.5px;
+    color: var(--silver-mid);
+    min-width: 26px;
   }
 
-  .book-name {
-    font-weight: 600;
-    font-size: 14px;
-    color: #f8fafc;
+  .entry-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--bone);
+    line-height: 1.25;
   }
 
-  .book-author {
+  .entry-author {
     font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-    padding-left: 32px;
+    color: var(--slate-muted);
+    padding-left: 34px;
+    margin-top: 1px;
   }
 
-  .book-note {
+  .entry-note {
     font-size: 11px;
-    color: #93c5fd;
-    padding-left: 32px;
+    color: var(--silver-mid);
+    font-style: italic;
+    padding-left: 34px;
     margin-top: 2px;
   }
 
-  .book-controls {
+  .entry-controls {
     display: flex;
     gap: 6px;
     flex-shrink: 0;
@@ -471,85 +521,106 @@
   .footer-tools {
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid var(--border-silver);
+    border-top: 1px solid var(--silver-hairline);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
   .empty-state {
     text-align: center;
-    color: var(--text-muted);
-    padding: 28px 14px;
-    font-size: 13.5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--slate-muted);
+    padding: 30px 14px;
   }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>Гримуар Книжного Жребия</h1>
-    <p class="subtitle">Твоя личная рулетка нечитаного — без мук выбора и лишних сомнений</p>
+    <h1>Кабинет Книжного Жребия</h1>
+    <p class="subtitle">Архив нечитаных томов — пусть случай выберет следующий фолиант</p>
   </header>
 
   <div class="layout">
-    <section class="cabinet-box wheel-stage">
+    <!-- Левая секция: Циферблат жребия -->
+    <section class="cabinet-panel wheel-stage">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
       <div class="wheel-toolbar">
-        <label class="pill-toggle">
+        <label class="gothic-check">
           <input type="checkbox" id="includeHiddenToggle">
           <span>Включать «потеряшку» из комнаты (1)</span>
         </label>
-        <label class="pill-toggle">
+        <label class="gothic-check">
           <input type="checkbox" id="soundToggle">
-          <span>Тихий щелчок</span>
+          <span>Щелчок механизма</span>
         </label>
       </div>
 
       <div class="wheel-wrapper">
-        <div class="wheel-ring"></div>
-        <div class="pointer"></div>
+        <div class="astrolabe-outer"></div>
+        <!-- Серебряная стрелка-кинжал -->
+        <svg class="dagger-pointer" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 35L4 12L12 15L20 12L12 35Z" fill="#e2e4ea" stroke="#070709" stroke-width="1"/>
+          <path d="M12 35L12 15L20 12L12 35Z" fill="#9ea3b0"/>
+          <rect x="6" y="9" width="12" height="2.5" fill="#cbd5e1"/>
+          <circle cx="12" cy="5" r="3.5" fill="#681826" stroke="#e2e4ea" stroke-width="1.2"/>
+        </svg>
+
         <canvas id="wheelCanvas" width="760" height="760"></canvas>
-        <button class="spin-btn" id="spinBtn">Жребий</button>
+        <button class="seal-btn" id="spinBtn">Жребий</button>
       </div>
 
-      <div class="result-plaque" id="resultPlaque">
-        <div class="plaque-label">✦ Жребий пал на книгу ✦</div>
-        <div class="plaque-title" id="resTitle">Название</div>
-        <div class="plaque-author" id="resAuthor">Автор</div>
-        <div class="plaque-meta" id="resMeta"></div>
-        <div class="plaque-actions">
-          <button class="btn btn-primary" id="takeBtn">Беру в чтение</button>
+      <!-- Выезжающая каталожная карточка -->
+      <div class="catalog-card" id="resultPlaque">
+        <div class="card-header-line">
+          <span>Карточка экземпляра</span>
+          <span id="resIndex">№ I</span>
+        </div>
+        <div class="card-title" id="resTitle">Название</div>
+        <div class="card-author" id="resAuthor">Автор</div>
+        <div class="card-tags" id="resMeta"></div>
+        <div class="card-actions">
+          <button class="btn btn-oxblood" id="takeBtn">Беру в чтение</button>
           <button class="btn" id="rerollBtn">Перекрутить</button>
         </div>
       </div>
     </section>
 
-    <section class="cabinet-box">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="wheel">В колесе <span class="count-chip" id="cntWheel">0</span></button>
-        <button class="tab-btn" data-tab="reading">Сейчас читаю <span class="count-chip" id="cntReading">0</span></button>
-        <button class="tab-btn" data-tab="done">Прочитано <span class="count-chip" id="cntDone">0</span></button>
+    <!-- Правая секция: Ящики каталога -->
+    <section class="cabinet-panel">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
+      <div class="drawer-tabs">
+        <button class="tab-btn active" data-tab="wheel">В колесе <span class="count-num" id="cntWheel">0</span></button>
+        <button class="tab-btn" data-tab="reading">Читаю сейчас <span class="count-num" id="cntReading">0</span></button>
+        <button class="tab-btn" data-tab="done">Прочитано <span class="count-num" id="cntDone">0</span></button>
       </div>
 
       <form class="add-form" id="addForm">
-        <input type="text" id="inpTitle" placeholder="Название книги..." required>
+        <input type="text" id="inpTitle" placeholder="Название тома..." required>
         <input type="text" id="inpAuthor" placeholder="Автор..." required>
-        <button type="submit" class="btn btn-primary">+ Добавить</button>
+        <button type="submit" class="btn btn-oxblood">+ В архив</button>
       </form>
 
       <div class="book-list" id="bookList"></div>
 
       <div class="footer-tools">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-sm" id="exportBtn">Скачать резервную копию</button>
+          <button class="btn btn-sm" id="exportBtn">Сохранить слепок</button>
           <label class="btn btn-sm" style="cursor:pointer;">
-            Загрузить копию
+            Загрузить слепок
             <input type="file" id="importInput" accept=".json" style="display:none;">
           </label>
         </div>
-        <button class="btn btn-sm" id="resetBtn">Сбросить к начальному списку</button>
+        <button class="btn btn-sm" id="resetBtn">Исходный каталог</button>
       </div>
     </section>
   </div>
@@ -632,9 +703,12 @@ function toRoman(num) {
   return res;
 }
 
+// Сектора циферблата: обсидиан, глубокий бордо, тёмный сланец и уголь
 const SLICE_COLORS = [
-  '#231b42', '#192244', '#2e1d4b', '#1b2b4a',
-  '#27193d', '#16253f', '#342054', '#1e2f52'
+  '#121216',
+  '#290d13',
+  '#181920',
+  '#1f1116'
 ];
 
 const canvas = document.getElementById('wheelCanvas');
@@ -648,26 +722,26 @@ function drawWheel() {
   const h = canvas.height;
   const cx = w / 2;
   const cy = h / 2;
-  const r = cx - 10;
+  const r = cx - 8;
 
   ctx.clearRect(0, 0, w, h);
 
   if (items.length === 0) {
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = '#19152d';
+    ctx.fillStyle = '#121216';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(203, 213, 225, 0.35)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(184, 189, 204, 0.35)';
+    ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '600 24px "Cormorant Garamond", serif';
+    ctx.fillStyle = '#efede8';
+    ctx.font = '700 26px "Cormorant Garamond", serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Все книги распределены!', cx, cy - 10);
-    ctx.font = '16px Inter, sans-serif';
-    ctx.fillStyle = '#9da4be';
-    ctx.fillText('Добавь новые или верни из списка', cx, cy + 22);
+    ctx.fillText('Все тома распределены', cx, cy - 8);
+    ctx.font = 'italic 18px "Cormorant Garamond", serif';
+    ctx.fillStyle = '#9ea3b0';
+    ctx.fillText('Добавь новые книги или верни из архива', cx, cy + 20);
     return;
   }
 
@@ -684,16 +758,18 @@ function drawWheel() {
     ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(203, 213, 225, 0.24)';
-    ctx.lineWidth = 2;
+    // Серебряная разделительная спица
+    ctx.strokeStyle = 'rgba(184, 189, 204, 0.25)';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
+    // Гравюра сектора: римская цифра + название
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(start + arc / 2);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = items.length > 16 ? '600 14px Cinzel, serif' : '600 16px Cinzel, serif';
+    ctx.fillStyle = '#e2e4ea';
+    ctx.font = items.length > 16 ? '600 13.5px Cinzel, serif' : '600 15px Cinzel, serif';
 
     const labelNum = toRoman(i + 1);
     const shortTitle = book.title.length > 15 ? book.title.slice(0, 14) + '…' : book.title;
@@ -701,10 +777,17 @@ function drawWheel() {
     ctx.restore();
   });
 
+  // Внутренний гравюрный обод астролябии
   ctx.beginPath();
-  ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(167, 139, 250, 0.25)';
-  ctx.lineWidth = 2;
+  ctx.arc(cx, cy, r - 10, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(184, 189, 204, 0.32)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 115, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(184, 189, 204, 0.2)';
+  ctx.lineWidth = 1;
   ctx.stroke();
 }
 
@@ -716,14 +799,14 @@ function playTick() {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.03);
-    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+    osc.frequency.setValueAtTime(340, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.028);
+    gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.032);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start();
-    osc.stop(audioCtx.currentTime + 0.04);
+    osc.stop(audioCtx.currentTime + 0.035);
   } catch (e) {}
 }
 
@@ -739,7 +822,7 @@ function spinWheel() {
   const extraSpins = 6 + Math.random() * 4;
   const randomOffset = Math.random() * Math.PI * 2;
   const targetRotation = currentRotation + extraSpins * Math.PI * 2 + randomOffset;
-  const duration = 4200;
+  const duration = 4300;
   const startTime = performance.now();
   const startRot = currentRotation;
   const arc = (Math.PI * 2) / items.length;
@@ -766,16 +849,17 @@ function spinWheel() {
     } else {
       isSpinning = false;
       document.getElementById('spinBtn').disabled = false;
-      showResult(items[sliceIdx]);
+      showResult(items[sliceIdx], sliceIdx + 1);
     }
   }
 
   requestAnimationFrame(animate);
 }
 
-function showResult(book) {
+function showResult(book, romanNum) {
   if (!book) return;
   state.selectedBookId = book.id;
+  document.getElementById('resIndex').textContent = `Сектор ${toRoman(romanNum)}`;
   document.getElementById('resTitle').textContent = book.title;
   document.getElementById('resAuthor').textContent = book.author;
 
@@ -783,13 +867,13 @@ function showResult(book) {
   meta.innerHTML = '';
   if (book.note) {
     const b1 = document.createElement('span');
-    b1.className = 'badge';
+    b1.className = 'tag-engraved';
     b1.textContent = book.note;
     meta.appendChild(b1);
   }
   if (book.hiddenInRoom) {
     const b2 = document.createElement('span');
-    b2.className = 'badge location';
+    b2.className = 'tag-engraved';
     b2.textContent = 'Найти в комнате';
     meta.appendChild(b2);
   }
@@ -820,10 +904,10 @@ function renderList() {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.textContent = state.activeTab === 'wheel'
-      ? 'В колесе пока пусто — добавь книгу сверху или верни из соседних вкладок.'
+      ? 'В циферблате пусто — впиши новый том сверху или верни из соседних ящиков.'
       : state.activeTab === 'reading'
-      ? 'Сейчас ничего не отмечено как читаемое. Крути колесо!'
-      : 'Прочитанных книг пока нет — всё впереди.';
+      ? 'Сейчас ни один том не открыт. Запусти жребий!'
+      : 'Архив прочитанного пока пуст.';
     listEl.appendChild(empty);
     return;
   }
@@ -831,27 +915,27 @@ function renderList() {
   filtered.forEach((book, idx) => {
     const item = document.createElement('div');
     const isPaused = book.status === 'wheel' && book.hiddenInRoom && !state.includeHidden;
-    item.className = 'book-item' + (isPaused ? ' paused' : '');
+    item.className = 'book-entry' + (isPaused ? ' paused' : '');
 
     const info = document.createElement('div');
-    info.className = 'book-info';
+    info.className = 'entry-info';
 
     const titleRow = document.createElement('div');
-    titleRow.className = 'book-title-row';
+    titleRow.className = 'entry-title-row';
 
     const num = document.createElement('span');
-    num.className = 'book-num';
-    num.textContent = toRoman(idx + 1);
+    num.className = 'roman-idx';
+    num.textContent = toRoman(idx + 1) + '.';
 
     const name = document.createElement('span');
-    name.className = 'book-name';
+    name.className = 'entry-title';
     name.textContent = book.title;
 
     titleRow.appendChild(num);
     titleRow.appendChild(name);
 
     const author = document.createElement('div');
-    author.className = 'book-author';
+    author.className = 'entry-author';
     author.textContent = book.author;
 
     info.appendChild(titleRow);
@@ -859,19 +943,19 @@ function renderList() {
 
     if (book.note || book.hiddenInRoom) {
       const note = document.createElement('div');
-      note.className = 'book-note';
+      note.className = 'entry-note';
       note.textContent = book.hiddenInRoom && !state.includeHidden
-        ? 'На паузе: надо найти в комнате'
+        ? 'Отложено: том ещё не найден в комнате'
         : book.note;
       info.appendChild(note);
     }
 
     const controls = document.createElement('div');
-    controls.className = 'book-controls';
+    controls.className = 'entry-controls';
 
     if (book.status === 'wheel') {
       const readBtn = document.createElement('button');
-      readBtn.className = 'btn btn-sm btn-primary';
+      readBtn.className = 'btn btn-sm btn-oxblood';
       readBtn.textContent = 'Читаю';
       readBtn.onclick = () => moveBook(book.id, 'reading');
       controls.appendChild(readBtn);
@@ -879,7 +963,7 @@ function renderList() {
       if (book.hiddenInRoom) {
         const foundBtn = document.createElement('button');
         foundBtn.className = 'btn btn-sm';
-        foundBtn.textContent = 'Нашлась!';
+        foundBtn.textContent = 'Нашлась';
         foundBtn.onclick = () => {
           book.hiddenInRoom = false;
           book.note = 'Часть 2';
@@ -890,7 +974,7 @@ function renderList() {
       }
     } else if (book.status === 'reading') {
       const doneBtn = document.createElement('button');
-      doneBtn.className = 'btn btn-sm btn-success';
+      doneBtn.className = 'btn btn-sm btn-emerald';
       doneBtn.textContent = 'Прочитано';
       doneBtn.onclick = () => moveBook(book.id, 'done');
       controls.appendChild(doneBtn);
@@ -996,7 +1080,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'grimuar-knig-backup.json';
+  a.download = 'kabinet-knig-backup.json';
   a.click();
   URL.revokeObjectURL(url);
 });
@@ -1014,14 +1098,14 @@ document.getElementById('importInput').addEventListener('change', (e) => {
         renderAll();
       }
     } catch (err) {
-      alert('Не удалось прочитать файл резервной копии.');
+      alert('Не удалось прочитать файл слепка.');
     }
   };
   reader.readAsText(file);
 });
 
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('Вернуть исходный список из 22 книг? Текущие отметки сбросятся.')) {
+  if (confirm('Вернуть исходный каталог из 22 книг? Текущие отметки сбросятся.')) {
     state.books = JSON.parse(JSON.stringify(INITIAL_BOOKS));
     state.selectedBookId = null;
     document.getElementById('resultPlaque').classList.remove('visible');
